@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ezekiel Ekwam-Bentsil — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, exact, a student engineer showing real work, no hype
+   IDEA: a drawing register — the page reads like a bound set of his own sheets
+   PICTURE: his quadcopter drawing sheets, large, then build photos and video
+   COLOUR and TYPE: white drafting paper, ink black, prop orange from his drawings; Archivo
+   LAYOUT: wide sheet first, then one project per band, media before words */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#141414,#ecebe8);--mute:light-dark(#5d5d5d,#a7a7a2);--rule:light-dark(#dcdcd8,#2e3134);--soft:light-dark(#f4f3f0,#1b1e21);--acc:light-dark(#d2601a,#f0884a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
+h1,h2,h3{font-weight:800;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,6vw,64px);letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,42px);letter-spacing:-.01em}
+h3{font-size:20px;line-height:1.25}
+p{margin:0 0 1em;max-width:68ch}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px);border-top:1px solid var(--rule)}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* hero */
+.hero{padding:clamp(28px,4vw,56px) max(5vw,16px) 0}
+.hero .top{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}
+.hero .role{font-size:clamp(18px,2vw,22px);margin:14px 0 0;max-width:40ch}
+.links{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px}
+.links a{white-space:nowrap}
+.sheet{margin:clamp(24px,3vw,40px) 0 0;border:1px solid var(--rule);background:#fff;cursor:zoom-in}
+.sheet img{width:100%}
+.cap{font-size:14px;color:var(--mute);margin-top:8px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule);margin-top:clamp(28px,4vw,48px)}
+nav .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+nav a{flex:none;padding:14px 10px;font-size:15px;font-weight:600;text-decoration:none}
+nav a:hover{color:var(--acc)}
+.scroll{overflow-x:auto;scrollbar-width:none}
+@media (max-width:900px){nav{position:static}}
+
+/* project head */
+.phead{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 56px;align-items:start;margin-bottom:32px}
+.status{display:inline-block;font-size:14px;font-weight:600;color:var(--acc);margin-bottom:10px}
+@media (max-width:820px){.phead{grid-template-columns:minmax(0,1fr)}}
+
+/* figures */
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin:8px 0 40px}
+.figs div{padding:16px 16px 18px 0}
+.figs b{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:800;line-height:1.1;white-space:nowrap}
+.figs span{font-size:14px;color:var(--mute)}
+@media (max-width:640px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* stiffness comparison */
+.decision{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;background:var(--soft);padding:clamp(20px,3vw,36px);margin-bottom:44px}
+@media (max-width:820px){.decision{grid-template-columns:minmax(0,1fr)}}
+.bars{display:grid;gap:18px}
+.bar .lab{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin-bottom:6px}
+.bar .lab b{white-space:nowrap}
+.track{height:26px;background:light-dark(#e4e2dc,#2a2e32);position:relative}
+.fill{height:100%;background:var(--mute)}
+.fill.good{background:var(--acc)}
+.band-mark{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed var(--ink)}
+
+/* gallery scroller */
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.gal figure{flex:0 0 min(78vw,460px);margin:0;scroll-snap-align:start}
+.gal figure button{all:unset;display:block;cursor:zoom-in;border:1px solid var(--rule);background:#fff}
+.gal figure button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.gal figcaption{font-size:14px;margin-top:8px}
+.galbar{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:14px}
+.btns{display:flex;gap:8px}
+.btns button{width:44px;height:44px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+.btns button:hover{border-color:var(--ink)}
+
+/* media grids */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;align-items:start}
+@media (max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.vids{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.vids figure{flex:0 0 min(46vw,230px);margin:0;scroll-snap-align:start}
+.vids video,.vids img{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
+.vids figcaption{font-size:14px;margin-top:6px}
+.ev{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px 56px;align-items:start}
+.ev .lead img{width:100%;aspect-ratio:3/4;object-fit:cover}
+@media (max-width:820px){.ev{grid-template-columns:minmax(0,1fr)}}
+.eco{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:14px}
+.eco img{width:100%;height:auto;object-fit:cover;aspect-ratio:4/3}
+@media (max-width:700px){.eco{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.eco figure:first-child{grid-column:1/-1}}
+.eco figure{margin:0}
+
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:48px}
+.trio figure{margin:0}
+.trio img,.trio video{width:100%;aspect-ratio:4/3;object-fit:cover;background:#000;display:block}
+.trio figcaption{font-size:14.5px;margin-top:10px;color:var(--mute)}.trio figcaption b{color:var(--ink)}
+@media (max-width:760px){.trio{grid-template-columns:minmax(0,1fr)}}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 40px;align-items:start}
+@media (max-width:820px){.pair{grid-template-columns:minmax(0,1fr)}}
+.term{margin:0;background:#16181b;color:#d9dbd6;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:14px 18px;overflow:auto;white-space:pre}
+.term b{color:#f0884a;font-weight:600}.term .d{color:#8b8f94}
+.tiles{display:grid;gap:20px}
+.tiles.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tiles.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tiles figure{margin:0}
+.tiles img,.tiles video{width:100%;display:block;object-fit:cover;background:#000}
+.tiles.tall img,.tiles.tall video{aspect-ratio:3/4}
+.tiles.sq img{aspect-ratio:1/1}
+.sheetgrid img,.sheetgrid video{aspect-ratio:1.414/1;background:#fff;border:1px solid var(--rule)}
+.sheetgrid video{object-fit:cover;background:#fff}
+.sheetgrid button{all:unset;display:block;cursor:zoom-in;width:100%}
+.sheetgrid button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tiles figcaption{font-size:14px;margin-top:8px;color:var(--mute);line-height:1.45}.tiles figcaption b{color:var(--ink)}
+@media (max-width:900px){.tiles.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.tiles.c3{grid-template-columns:minmax(0,1fr)}.tiles{gap:14px}}
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;border-top:2px solid var(--ink)}
+.parts div{padding:14px 0;border-bottom:1px solid var(--rule)}.parts b{display:block;font-size:15px}.parts span{font-size:14.5px;color:var(--mute)}
+@media (max-width:820px){.parts{grid-template-columns:minmax(0,1fr)}}
+/* tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.tabs button{min-height:44px;padding:0 16px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:600 15px Archivo,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.plcview img{width:100%;border:1px solid var(--rule)}
+
+/* lists */
+.list{border-top:2px solid var(--ink)}
+.list > div{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:6px 32px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.list p{margin:0}
+@media (max-width:640px){.list > div{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;border-bottom:2px solid var(--ink)}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px}
+@media (max-width:820px){.skills{grid-template-columns:minmax(0,1fr)}}
+.skills h3{font-size:16px;margin-bottom:8px}
+footer{background:var(--ink);color:var(--bg);padding:clamp(36px,5vw,72px) max(5vw,16px)}
+footer a{color:var(--bg)}
+footer .links{font-size:17px;margin-top:18px}
+
+/* centred layout, matching the PDF */
+.hero .top{flex-direction:column;align-items:center;text-align:center}
+.hero .role{margin-inline:auto}
+.links{justify-content:center}
+.hero .cap{text-align:center;margin-inline:auto}
+.pair h3,.pair p{text-align:center;margin-inline:auto}
+.phead{display:block;text-align:center;max-width:860px;margin:0 auto 32px}
+.phead p{margin-inline:auto;margin-top:14px}
+.phead .status{display:block}
+h2{text-align:center}
+.center-lead{text-align:center;margin-inline:auto}
+nav .scroll{justify-content:center}
+@media (max-width:900px){nav .scroll{justify-content:flex-start}}
+.figs div{text-align:center;padding-right:0}
+.tiles figcaption{text-align:center}
+#arm .sheet{max-width:1000px;margin-inline:auto}
+.tabs{justify-content:center}
+.plcview{max-width:1000px;margin-inline:auto !important}
+.plcview .cap{text-align:center}
+h3.sec{text-align:center}
+p.sec{text-align:center;margin-inline:auto}
+footer{text-align:center}footer p{margin-inline:auto}
+/* lightbox */
+#lb{position:fixed;inset:0;z-index:50;background:rgba(10,10,10,.92);display:none;flex-direction:column;padding:16px}
+#lb.on{display:flex}
+#lb .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#fff;font-size:15px;padding-bottom:10px}
+#lb .bar button{min-width:44px;height:44px;background:none;border:1px solid #666;color:#fff;font-size:18px;cursor:pointer}
+#lb .pic{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center}
+#lb img{max-width:none;width:min(1800px,100%);height:auto;background:#fff}
+@media (max-width:600px){#lb img{width:240%}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Ezekiel Dadze Ekwam-Bentsil</h1>
+        <p class="role">Electrical and Electronic Engineering student at KNUST, building embedded and control systems on the way to avionics and aerospace.</p>
+      </div>
+      <div class="links">
+        <a href="mailto:ezekielbentsil2@gmail.com">ezekielbentsil2@gmail.com</a>
+        <a href="https://linkedin.com/in/ezekiel-ekwam-bentsil-2669a63a3">LinkedIn</a>
+        <a href="https://github.com/ezekielbentsil2-netizen">GitHub</a>
+      </div>
+    </div>
+    <figure class="sheet" style="margin-bottom:0" data-full="media/sheet-02.jpg" data-title="Quadcopter — general arrangement" tabindex="0" role="button" aria-label="Enlarge drawing: quadcopter general arrangement">
+      <img src="media/sheet-02.jpg" alt="Engineering drawing of the ESP32 quadcopter: plan, rear and side views with dimensions" width="1819" height="1286">
+    </figure>
+    <p class="cap">General arrangement of my ESP32 quadcopter, one of 11 sheets I drew for the design. Select to enlarge.</p>
+  </div>
+</header>
+
+<nav aria-label="Sections"><div class="scroll">
+  <a href="#quadcopter">Quadcopter</a><a href="#ev">EV conversion</a><a href="#ecoflare">ECOFLARE</a><a href="#arm">Mechanical arm</a><a href="#automation">Automation</a><a href="#more">More projects</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+</div></nav>
+
+<main>
+<section class="band" id="quadcopter" style="border-top:0"><div class="wrap">
+  <div class="phead">
+    <div>
+      <span class="status">In progress</span>
+      <h2>ESP32 quadcopter with a handheld transmitter I designed</h2>
+    </div>
+    <div>
+      <p>A 5-inch quadcopter that runs its own stabilisation loops on an ESP32, flown with a transmitter I designed and am building from a second ESP32. Before buying parts I drew the whole system: frame, plates, arms, enclosure and wiring, across 11 dimensioned sheets, with a mass budget and performance checks.</p>
+      <p class="mute small">The figures below are design estimates from my drawing set, calculated for Accra air density. Flight testing will confirm them.</p>
+    </div>
+  </div>
+
+  <div class="figs">
+    <div><b>520 g</b><span>all-up weight, from the mass budget</span></div>
+    <div><b>4.6 : 1</b><span>thrust-to-weight (target ≥ 3)</span></div>
+    <div><b>12.8 min</b><span>estimated hover on 3S 2200 mAh</span></div>
+    <div><b>230 mm</b><span>wheelbase, motor to motor</span></div>
+  </div>
+
+  <div class="decision">
+    <div>
+      <h3>A design decision: the arms were sized for stiffness, not strength</h3>
+      <p style="margin-top:12px">My first arm, a 14 × 6 mm PETG section, was strong enough, but its first bending mode came out at about 57 Hz. That sits close to the frequencies the gyro filter and PID loop work in, so it would show up as oscillation in flight.</p>
+      <p>Turning the section to 12 × 8 mm and shortening the lever moved the mode to about 93 Hz. That gave 2.4 times the stiffness for 4 g more per arm. Stress stays low in both versions, which taught me that stiffness, not strength, decides the arm.</p>
+    </div>
+    <div class="bars" aria-label="Arm revision comparison">
+      <div class="bar"><div class="lab"><span>Rev A, 14 × 6 mm: first bending mode</span><b>57 Hz</b></div><div class="track"><div class="fill" style="width:57%"></div></div></div>
+      <div class="bar"><div class="lab"><span>Rev B, 12 × 8 mm: first bending mode</span><b>93 Hz</b></div><div class="track"><div class="fill good" style="width:93%"></div></div></div>
+      <div class="bar"><div class="lab"><span>Rev A: tip deflection at full thrust</span><b>1.17 mm</b></div><div class="track"><div class="fill" style="width:100%"></div></div></div>
+      <div class="bar"><div class="lab"><span>Rev B: tip deflection at full thrust</span><b>0.43 mm</b></div><div class="track"><div class="fill good" style="width:37%"></div></div></div>
+      <p class="mute small" style="margin:0">Cantilever check at 5.9 N per motor, from the design analysis sheet.</p>
+    </div>
+  </div>
+
+  <h3 class="sec" style="margin-bottom:6px">The drawing set</h3>
+  <p class="mute small sec" style="margin-bottom:16px">Eleven sheets for the quadcopter and transmitter, plus the Fusion 360 model they were drawn from. Select a sheet to enlarge it.</p>
+  <div class="tiles c4 sheetgrid" id="sheets"></div>
+
+  <h3 class="sec" style="margin:44px 0 12px">What it is built from</h3>
+  <div class="parts">
+    <div><b>Flight controller</b><span>ESP32, running the stabilisation loops</span></div>
+    <div><b>Sensors</b><span>MPU6050 IMU, BMP280 barometer for altitude hold, QMC5883L compass</span></div>
+    <div><b>Propulsion</b><span>4 × 2205 2300KV motors, 5045 tri-blade props, 4-in-1 30–45 A ESC</span></div>
+    <div><b>Power</b><span>3S 2200 mAh pack, LM2596 buck to a clean 5 V rail, 1000 µF spike buffer</span></div>
+    <div><b>Frame</b><span>3 mm PETG plates, 8 mm PETG arms, IMU on anti-vibration grommets</span></div>
+    <div><b>Transmitter</b><span>ESP32, two analogue joysticks, OLED telemetry, 18650 cell with TP4056 charger and MT3608 boost</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="ev"><div class="wrap">
+  <div class="phead">
+    <div><span class="status">Shown at an exhibition and funded for more conversions</span><h2>Turning a petrol motorbike into an electric one</h2></div>
+    <div><p>I was part of a team that converted an internal-combustion motorbike to electric drive. My work drew on electrical systems, power delivery, basic motor control and putting the systems together on the bike. We rebuilt the battery from cylindrical cells, routed a new wiring harness, mounted the controller and dashboard, and repaired and refinished the bodywork in fibreglass.</p></div>
+  </div>
+  <div class="tiles c4 tall" id="evtiles"></div>
+</div></section>
+
+<section class="band" id="ecoflare"><div class="wrap">
+  <div class="phead">
+    <div><span class="status">2nd place, Regional STEM Competition, Energy Commission of Ghana</span><h2>ECOFLARE: an incinerator that powers itself</h2></div>
+    <div><p>A waste incinerator designed to burn with fewer harmful emissions while turning its heat into electricity. Exhaust passes through a staged filter line before release, and the energy recovered keeps the system running. I co-led the team behind it.</p></div>
+  </div>
+  <div class="tiles c3 sq">
+    <figure><img src="media/eco-exhibition.jpg" alt="The ECOFLARE prototype being presented to visitors at the competition" loading="lazy"><figcaption><b>At the competition.</b> Presenting the prototype to visitors.</figcaption></figure>
+    <figure><img src="media/eco-filter.jpg" alt="Combustion chamber connected to a pipe and filter train" loading="lazy"><figcaption><b>Exhaust line.</b> Chamber outlet feeding the staged filter train.</figcaption></figure>
+    <figure><img src="media/eco-chamber.jpg" alt="Wooden-cased combustion chamber with a mesh grate and lockable drawer" loading="lazy"><figcaption><b>Combustion chamber.</b> Mesh grate above a lockable ash drawer.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band" id="arm"><div class="wrap">
+  <div class="phead">
+    <div><h2>Mechanical arm assembly</h2></div>
+    <div><p>An eight-part robotic arm modelled in CAD and documented in an exploded assembly drawing with a parts list. The parts are: base, rotary mount, swing joint, arm support bracket, arm, arm link, end bracket and claw.</p></div>
+  </div>
+  <figure class="sheet" style="margin-top:0" data-full="media/arm-1.jpg" data-title="Mechanical arm — assembly drawing" tabindex="0" role="button" aria-label="Enlarge drawing: mechanical arm">
+    <img src="media/arm-1.jpg" alt="Exploded assembly drawing of the mechanical arm with an eight-item parts list" loading="lazy">
+  </figure>
+</div></section>
+
+<section class="band" id="automation"><div class="wrap">
+  <div class="phead">
+    <div><span class="status">Internship, The Automation Group Ghana (TAGG), Spintex</span><h2>Industrial automation and PLC ladder logic</h2></div>
+    <div><p>At TAGG I configured Siemens S7-1200 controllers in TIA Portal and worked with industrial automation hardware. Alongside that, I wrote three ladder-logic programs in Allen-Bradley LogixPro: a traffic light that answers pedestrian crossing requests, a silo-filling line, and a garage door with limit switches.</p></div>
+  </div>
+  <div class="tabs" role="tablist" id="plctabs"></div>
+  <figure class="plcview" style="margin:0"><img id="plcimg" src="media/plc-traffic.jpg" alt="" loading="lazy"><figcaption class="cap" id="plccap"></figcaption></figure>
+</div></section>
+
+<section class="band" id="more"><div class="wrap">
+  <h2 style="margin-bottom:10px">More projects</h2>
+  <p class="mute sec" style="margin-bottom:28px">Smaller builds, each one taken from design to something working.</p>
+
+  <h3 class="sec" style="margin-bottom:6px">Designing and making my own circuit boards</h3>
+  <p class="sec" style="margin-bottom:18px">I lay out boards in KiCad and fabricate them myself: a digital clock, a battery charger and a battery-powered LED torch.</p>
+  <div class="trio">
+    <figure><img src="media/pcb-clock.jpg" alt="KiCad 3D render of the digital clock board with a 4-digit 7-segment display" loading="lazy"><figcaption><b>Digital clock.</b> KiCad layout around an STC12C4052 microcontroller driving a 4-digit 7-segment display, with buzzer and set buttons.</figcaption></figure>
+    <figure><img src="media/pcb-charger.jpg" alt="Laptop showing the charger PCB layout, with the finished charger board and mains plug in front" loading="lazy"><figcaption><b>Battery charger.</b> Copper layout on screen, the etched and assembled board in front of it.</figcaption></figure>
+    <figure><video src="media/torch.mp4" poster="media/torch.jpg" muted loop playsinline controls preload="none" aria-label="LED torch parts being fitted into the casing"></video><figcaption><b>LED torch.</b> LED board, cell holder and switch, ready to go into the casing.</figcaption></figure>
+  </div>
+
+  <div class="pair">
+    <div>
+      <video src="media/lamp.mp4" poster="media/lamp.jpg" muted loop playsinline controls preload="none" aria-label="Smart lamp switching on from a voice command" style="aspect-ratio:16/10;object-fit:cover;width:100%;background:#000"></video>
+      <h3 style="margin:14px 0 6px">Voice-controlled smart lamp</h3>
+      <p>An ESP32 runs its own web server and takes voice commands from the browser. An I2C LCD and a buzzer confirm each command, and a MOSFET stage switches the lamp.</p>
+    </div>
+    <div>
+      <pre class="term" aria-label="Sample run of the banking program"><span class="d">$ python bank.py</span>
+======== ZEKE BANK ========
+Do you already have an account [y or n]?  <b>n</b>
+Enter your username: <b>kofi2026</b>
+Enter a 4 digit code: <b>1234</b>
+PIN has been set successfully
+Enter the amount you want to deposit: $<b>200</b>
+Welcome aboard, 'kofi2026'. Your account number is '836135871828'
+
+What service would you like to use? <b>2</b>
+How much would you like to deposit: $<b>50</b>
+Enter your 4 digit pin: <b>1234</b>
+Your new balance is $250.00
+
+<span class="d"># transactions of user_kofi2026.csv</span>
++ $200.00, $200.00, 26-11-2026, 02:14, Initial Deposit
++ $50.00,  $250.00, 26-11-2026, 02:14, Deposit</pre>
+      <h3 style="margin:14px 0 6px">Terminal banking system</h3>
+      <p>A class-based mobile-money terminal in Python. It handles multiple users, PIN checks with a one-hour lock after three wrong tries, transfers between account numbers, and a transaction log saved to CSV with account records in JSON.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="education"><div class="wrap">
+  <div class="two">
+    <div>
+      <h2 style="margin-bottom:24px">Education and honours</h2>
+      <div class="list">
+        <div><h3>Mfantsipim School, Cape Coast</h3><p>WASSCE, 8 A's<br><span class="mute">2023 – 2025</span></p></div>
+        <div><h3>SAT</h3><p>1370 <span class="mute">(September 2025)</span></p></div>
+      </div>
+    </div>
+    <div>
+      <h2 style="margin-bottom:24px">At Mfantsipim</h2>
+      <div class="list">
+        <div><h3>Salutatorian</h3><p>Best Student in Mathematics and Physics in my graduating class.</p></div>
+        <div><h3>WASSCE award</h3><p>Best Science with Technical Drawing Student.</p></div>
+        <div><h3>Head of Engineering, STEM Club</h3><p>Led design, prototyping and testing on club projects and mentored younger members.</p></div>
+        <div><h3>Head Boy Advisor</h3><p>Helped run student leadership and carried communication between students and the school authorities. I also played for my house basketball team.</p></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap">
+  <h2 style="margin-bottom:24px">Tools I work with</h2>
+  <div class="skills">
+    <div><h3>Programming</h3><p>Python, C++, C, HTML, CSS</p></div>
+    <div><h3>Embedded, automation and IoT</h3><p>ESP32, Arduino, ThingSpeak, Arduino Cloud, PLC ladder logic (Siemens S7-1200, Allen-Bradley LogixPro)</p></div>
+    <div><h3>Design and analysis</h3><p>Fusion 360, KiCad, LTspice, MATLAB, Siemens TIA Portal</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer id="contact"><div class="wrap">
+  <h2>Get in touch</h2>
+  <p style="margin-top:12px;opacity:.8">Tema, Ghana. References are available on request.</p>
+  <div class="links">
+    <a href="mailto:ezekielbentsil2@gmail.com">ezekielbentsil2@gmail.com</a>
+    <a href="https://linkedin.com/in/ezekiel-ekwam-bentsil-2669a63a3">linkedin.com/in/ezekiel-ekwam-bentsil-2669a63a3</a>
+    <a href="https://github.com/ezekielbentsil2-netizen">github.com/ezekielbentsil2-netizen</a>
+  </div>
+</div></footer>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Enlarged drawing">
+  <div class="bar"><span id="lbt"></span><button type="button" id="lbx" aria-label="Close">✕</button></div>
+  <div class="pic"><img id="lbi" alt=""></div>
+</div>
+
+<script>
+{
+  const sheets = [
+    ["01","Quadcopter: 3D views and parts legend"],["02","Quadcopter: general arrangement"],["03","Quadcopter: frame X layout"],
+    ["04","Quadcopter: bottom plate"],["05","Quadcopter: top plate and arm"],["06","Quadcopter: design analysis"],
+    ["07","Quadcopter: motors, props and noise control"],["08","Transmitter: 3D views and parts legend"],["09","Transmitter: tray and wall cut-outs"],
+    ["10","Transmitter: lid panel"],["11","Transmitter: internal layout and wiring"]];
+  const gal = document.getElementById("sheets");
+  gal.innerHTML = sheets.map(([n,t]) => `<figure><button type="button" data-full="media/sheet-${n}.jpg" data-title="${t}" aria-label="Enlarge: ${t}"><img src="media/sheet-${n}.jpg" alt="${t}" loading="lazy"></button><figcaption>${t}</figcaption></figure>`).join("")
+    + `<figure><video src="media/cad.mp4" poster="media/cad.jpg" muted playsinline controls preload="none" aria-label="Fusion 360 modelling of the drone and controller"></video><figcaption>Fusion 360 model of the drone and controller (video)</figcaption></figure>`;
+
+  const ev = [
+    ["img","ev-finished","The finished bike","Finished, with new teal and black fairings."],
+    ["vid","ev-battery","Battery pack","Joining cylindrical cells into the new pack."],
+    ["vid","ev-frame","Wiring harness","Routing the new harness through the frame."],
+    ["vid","ev-wiring","Controller","Motor controller mounted and wired in."],
+    ["img","ev-dash","Dashboard","New digital dashboard fitted and powered up."],
+    ["vid","ev-fibreglass","Fairing repair","Rebuilding a cracked fairing with fibreglass."],
+    ["img","ev-cutting","Fibreglass mat","Cutting mat to shape over the damaged panel."],
+    ["vid","ev-paint","Refinishing","Painting the repaired bodywork."]];
+  document.getElementById("evtiles").innerHTML = ev.map(([k,f,t,c]) => `<figure>${k==="img"
+      ? `<img src="media/${f}.jpg" alt="${t}: ${c}" loading="lazy">`
+      : `<video src="media/${f}.mp4" poster="media/${f}.jpg" muted loop playsinline controls preload="none" aria-label="${t}: ${c}"></video>`}<figcaption><b>${t}.</b> ${c}</figcaption></figure>`).join("");
+
+  const plc = [
+    ["plc-traffic","Traffic light with pedestrian requests","Traffic light: timers sequence red, green and amber, and a pedestrian request input breaks into the cycle."],
+    ["plc-silo","Silo filling line","Silo: a proximity sensor stops the conveyor under the hopper, the solenoid valve fills until the level sensor trips, and the line restarts."],
+    ["plc-garage","Garage door","Garage door: interlocked motor up and down outputs, limit switches at each end, and lamps for open, shut and ajar."]];
+  const tabs = document.getElementById("plctabs"), img = document.getElementById("plcimg"), cap = document.getElementById("plccap");
+  tabs.innerHTML = plc.map(([f,t],i) => `<button type="button" role="tab" id="tab-${f}" aria-selected="${i===0}" data-i="${i}">${t}</button>`).join("");
+  const show = i => { const [f,t,c] = plc[i]; img.src = `media/${f}.jpg`; img.alt = `LogixPro simulation and ladder program: ${t}`; cap.textContent = c;
+    tabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.i == i)); };
+  tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(+b.dataset.i); });
+  show(0);
+
+  const lb = document.getElementById("lb"), lbi = document.getElementById("lbi"), lbt = document.getElementById("lbt");
+  let last = null;
+  const open = el => { last = el; lbi.src = el.dataset.full; lbi.alt = el.dataset.title; lbt.textContent = el.dataset.title; lb.classList.add("on"); document.getElementById("lbx").focus(); };
+  const close = () => { lb.classList.remove("on"); if (last) last.focus(); };
+  document.addEventListener("click", e => { const el = e.target.closest("[data-full]"); if (el) open(el); });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && lb.classList.contains("on")) close();
+    const el = e.target.closest && e.target.closest("figure.sheet[data-full]");
+    if (el && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); open(el); }
+  });
+  document.getElementById("lbx").addEventListener("click", close);
+  lb.addEventListener("click", e => { if (e.target === lb || e.target.classList.contains("pic")) close(); });
+}
+</script>
+</body>
+</html>
